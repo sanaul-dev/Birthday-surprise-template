@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Magical Day for Ranju...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <section id="s1-intro-container">
+        <audio id="s1-bg-music" loop>
+            <source src="intro_music.mp3" type="audio/mpeg">
+        </audio>
+
+        <div id="s1-music-prompt">
+            <h2 class="s1-prompt-text">Do you want to add magic with music? 🎵</h2>
+            <div class="s1-btn-group">
+                <button id="s1-btn-music-on">Yes, Please! 🎶</button>
+                <button id="s1-btn-music-off">No, Thanks 🤫</button>
+            </div>
+        </div>
+
+        <div id="s1-cinematic-intro">
+            <h2 id="s1-story-text"></h2>
+            <div id="s1-door-container" class="s1-hidden">
+                <div id="s1-magic-door"></div>
+                <p id="s1-tap-text">Tap to Open</p>
+            </div>
+            <div id="s1-white-flash"></div>
+        </div>
+
+        <div id="s1-welcome-screen" class="s1-hidden">
+            <h2 id="s1-final-message">Welcome to a world created just for you,<br>Princess Ranju ✨</h2>
+        </div>
+    </section>
+
+    <section id="s2-container" style="display: none;">
+        <audio id="s2-ribbon-sound">
+            <source src="ribbon_cut.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="s2-bg-music" loop>
+            <source src="Red_carpet.mp3" type="audio/mpeg">
+        </audio>
+
+        <div id="s2-ribbon-screen">
+            <div class="s2-ribbon-container" id="s2-ribbon-trigger">
+                <div class="s2-ribbon s2-ribbon-left" id="s2-r-left"></div>
+                <div class="s2-ribbon s2-ribbon-right" id="s2-r-right"></div>
+                <div id="s2-classic-bow">
+                    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M90 100 Q50 140 30 190 L55 160 L75 190 Q90 140 100 110 Z" fill="#D93B46"/>
+                        <path d="M110 100 Q150 140 170 190 L145 160 L125 190 Q110 140 100 110 Z" fill="#D93B46"/>
+                        <path d="M85 80 C40 60 15 70 15 95 C15 120 40 130 85 110 Z" fill="#F25C66"/>
+                        <path d="M115 80 C160 60 185 70 185 95 C185 120 160 130 115 110 Z" fill="#F25C66"/>
+                        <rect x="85" y="72" width="30" height="46" rx="6" fill="#F25C66"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <canvas id="s2-star-canvas"></canvas>
+        <div class="s2-carpet-wrapper" id="s2-carpet-ui">
+            <div class="s2-red-carpet"></div>
+        </div>
+
+        <div id="s2-auto-journey">
+            <div class="s2-message-text">Zindagi mein bohot log aate hain...</div>
+            <div class="s2-message-text">Par kuch log seedha dil mein bas jaate hain.</div>
+            <div class="s2-message-text">Aapki smile sach mein bohot magical hai...</div>
+            <div class="s2-message-text">Bhagwan kare ye smile kabhi kam na ho.</div>
+            <div class="s2-message-text">Aaj ka din sirf aur sirf aapke naam...</div>
+            <div class="s2-message-text s2-final-text">Happy Birthday,<br>Ranju ji. ✨</div>
+        </div>
+
+        <div id="s2-black-fade" style="display: none;"></div>
+
+        <div id="s2-magic-button-container">
+            <div class="s2-switch-board">
+                <div class="s2-switch" id="s2-light-switch">
+                    <div class="s2-switch-top">OFF</div>
+                    <div class="s2-switch-bottom">ON</div>
+                    <div class="s2-toggle-button"></div>
+                </div>
+                <p class="s2-switch-label">Flip to Turn On the Magic</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="s3-container" style="display: none;">
+        <audio id="s3-bg-music" loop>
+            <source src="Ranju_ki_muskaan.mp3" type="audio/mpeg">
+        </audio>
+    
+        <div id="s3-main-content">
+            <div id="s3-butterflies-container"></div>
+            <div id="s3-balloon-container"></div>
+    
+            <div id="s3-pre-wish-popup" class="s3-hidden s3-popup-hidden">
+                <div class="s3-popup-content">
+                    <h3 style="margin-bottom: 0; line-height: 1.5; font-size: 1.5rem;">Close your eyes... <br> and think of your wish ✨</h3>
+                </div>
+            </div>
+    
+            <div id="s3-wish-popup" class="s3-hidden s3-popup-hidden">
+                <div class="s3-popup-content" id="s3-wish-popup-content">
+                    <h3>Write Your Secret Wish...</h3>
+                    <p>The universe is listening 💫</p>
+                    <textarea id="s3-wish-input" placeholder="Enter your beautiful wish here..."></textarea>
+                    <button id="s3-send-wish-btn">Send Wish to Stars</button>
+                </div>
+            </div>
+    
+            <div id="s3-next-step-popup" class="s3-hidden s3-popup-hidden">
+                <div class="s3-popup-content">
+                    <h3>What's Next?</h3>
+                    <p>Song Pura Sunna hai mittarrr ya Phir aage chala jaye ?</p>
+                    <div class="s3-choice-btns">
+                        <button id="s3-btn-stay">Listen to Song 🎵</button>
+                        <button id="s3-btn-next">Next Step ✨</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <section id="s4-container" style="display: none;">
+    <div class="s4-video-wrapper">
+        <video id="s4-finale-video" playsinline>
+            <source src="Fireworks.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+    </div>
+</section>
+
+
+    <section id="s5-container" style="display: none;">
+    
+    <audio id="s5-bg-music" loop>
+        <source src="section5_music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="s5-premium-card"></div>
+    <button id="s5-close-btn" style="display:none; position: absolute; bottom: 8%; padding: 12px 25px; z-index: 1000; background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%); color: #1a1a1a; border: none; border-radius: 30px; font-weight: bold; cursor: pointer; font-family: 'Montserrat', sans-serif; box-shadow: 0 5px 15px rgba(215, 175, 55, 0.4);" onclick="finishWebsite()">Close with Love ❤️</button>
+
+
+    <img src="Guldasta.png" alt="Flower Bouquet" id="s5-guldasta">
+
+    <div id="s5-svg-gift" onclick="openS5Gift()">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <g id="s5-gift-body">
+                <rect x="20" y="45" width="60" height="45" fill="#e74c3c" rx="2" />
+                <rect x="42" y="45" width="16" height="45" fill="#f1c40f" />
+            </g>
+            <g id="s5-gift-lid">
+                <rect x="15" y="30" width="70" height="15" fill="#c0392b" rx="2" />
+                <rect x="42" y="30" width="16" height="15" fill="#f39c12" />
+                <path d="M 50 30 C 30 10, 10 30, 45 30 Z" fill="#f1c40f" />
+                <path d="M 50 30 C 70 10, 90 30, 55 30 Z" fill="#f1c40f" />
+            </g>
+        </svg>
+    </div>
+
+</section>
+
+    <section id="s6-final-screen" style="display: none;">
+    <div class="s6-content">
+        <h2 class="s6-title">And the magic continues... ✨</h2>
+        <p class="s6-message"> Dua hai aapka ye naya saal fireworks ki tarah chamakdar aur cake ki tarah meetha ho. <br><b>(mittarrr, Plzz smile😊)</b> </p>
+        <div class="s6-signature">
+            <span>Made with ❤️ by</span>
+            <p>Sana Khan</p>
+        </div>
+        <button onclick="location.reload()" class="s6-replay-btn">Watch Again 🔄</button>
+    </div>
+</section>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
